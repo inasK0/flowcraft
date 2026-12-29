@@ -2,7 +2,9 @@
 
 **Build. Connect. Automate.** A visual editor for automation workflows, with a simulation engine that shows what each step would do. It runs entirely in the browser, in English and Arabic.
 
-[العربية](README.ar.md) · [UX and UI](docs/UX_UI.md) · [Architecture](docs/ARCHITECTURE.md) · [Case study](docs/CASE_STUDY.md) · [Decisions](DECISIONS.md)
+**[Open the live app](https://inask0.github.io/flowcraft/)** · [UX and UI](docs/UX_UI.md) · [Architecture](docs/ARCHITECTURE.md) · [Case study](docs/CASE_STUDY.md) · [Decisions](DECISIONS.md) · [العربية](README.ar.md)
+
+[![CI](https://github.com/inasK0/flowcraft/actions/workflows/ci.yml/badge.svg)](https://github.com/inasK0/flowcraft/actions/workflows/ci.yml)
 
 ![The editor while a workflow runs: finished steps are green, the path not taken is dimmed, and the log explains each step](docs/screenshots/editor-running.png)
 

@@ -4,7 +4,7 @@
 
 **ابنِ. اربط. أتمِت.** محرر مرئي لمخططات الأتمتة، مع محرك محاكاة يوضح ما ستفعله كل خطوة. يعمل كاملًا داخل المتصفح، بالعربية والإنجليزية.
 
-[English](README.md) · [تجربة الاستخدام والتصميم](docs/UX_UI.md) · [البنية](docs/ARCHITECTURE.md) · [دراسة الحالة](docs/CASE_STUDY.md) (بالإنجليزية)
+**[افتح التطبيق مباشرة](https://inask0.github.io/flowcraft/)** · [English](README.md) · [تجربة الاستخدام والتصميم](docs/UX_UI.md) · [البنية](docs/ARCHITECTURE.md) · [دراسة الحالة](docs/CASE_STUDY.md) (بالإنجليزية)
 
 ![المحرر بالعربية مع واجهة من اليمين إلى اليسار](docs/screenshots/editor-arabic.png)
 

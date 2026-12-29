@@ -4,8 +4,8 @@
 
 - [x] Put your name in `LICENSE`
 - [x] First commit and a GitHub repository
-- [ ] In the repository settings, set Pages > Source to "GitHub Actions"
-- [ ] Check that CI passes, then add the live link to `README.md`
+- [x] In the repository settings, set Pages > Source to "GitHub Actions"
+- [x] Check that CI passes, then add the live link to `README.md`
 
 ## Later
 
