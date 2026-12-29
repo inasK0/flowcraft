@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FLOWCRAFT is a visual workflow studio. Build a workflow, connect its steps and simulate it in your browser."
+    />
+    <meta name="theme-color" content="#0f1110" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>FLOWCRAFT</title>
+    <script>
+      // Runs before the first paint, so a saved theme or language never flashes.
+      try {
+        const { state } = JSON.parse(localStorage.getItem('flowcraft.preferences')) ?? {};
+        const root = document.documentElement;
+        const light = matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = state?.theme === 'system' ? (light ? 'light' : 'dark') : state?.theme;
+        if (theme === 'light') root.dataset.theme = 'light';
+        if (state?.language === 'ar') Object.assign(root, { lang: 'ar', dir: 'rtl' });
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

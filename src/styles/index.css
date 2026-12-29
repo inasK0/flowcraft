@@ -1,0 +1,151 @@
+@layer theme, base, xyflow, components, utilities;
+@import 'tailwindcss';
+@import '@xyflow/react/base.css';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    /* Arabic letters need more line height than Latin ones to keep dots and vowels clear. */
+    line-height: 1.5;
+  }
+  html[lang='ar'] {
+    line-height: 1.65;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-sm);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* Icons that mean "forward" or "back" follow the reading direction. */
+@utility flip-rtl {
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+@layer components {
+  .react-flow {
+    background: var(--canvas);
+  }
+  .react-flow__attribution {
+    background: transparent;
+  }
+  .react-flow__attribution a {
+    color: var(--text-faint);
+  }
+  .react-flow__handle {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 2px solid var(--line-strong);
+    transition:
+      border-color 120ms,
+      background-color 120ms,
+      scale 120ms;
+  }
+  /* A larger invisible target, so the dot stays small but is easy to grab. */
+  .react-flow__handle::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: inherit;
+  }
+  .react-flow__handle:hover,
+  .react-flow__handle.connectingfrom,
+  .react-flow__handle.valid {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+    scale: 1.2;
+  }
+  .react-flow__edge {
+    --edge: var(--line-strong);
+  }
+  .react-flow__edge:hover,
+  .react-flow__edge.selected,
+  .react-flow__edge:focus-visible {
+    --edge: var(--text-muted);
+    outline: none;
+  }
+  .react-flow__edge-path {
+    stroke: var(--edge);
+    stroke-width: 2;
+    transition: stroke 160ms;
+  }
+  .react-flow__connection-path {
+    stroke: var(--accent-strong);
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+  }
+  .react-flow__node:focus-visible {
+    outline: none;
+  }
+  .react-flow__nodesselection-rect,
+  .react-flow__selection {
+    background: color-mix(in oklab, var(--accent-strong) 8%, transparent);
+    border: 1px solid var(--accent-strong);
+    border-radius: 4px;
+  }
+  /* With the log open there is not enough height for both the minimap and the workflow. */
+  .canvas-area {
+    container-type: size;
+  }
+  @container (max-height: 640px) {
+    .react-flow__minimap {
+      display: none;
+    }
+  }
+  .react-flow__minimap {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
